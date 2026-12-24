@@ -1,12 +1,15 @@
-"""Draws the contribution graph on my profile: a running total for the last 12 months.
+"""Draws the contribution graph on my profile: a running total for the last 12 months,
+with a cat that climbs it, sits at the top and floats back down.
 
 Usage: python graph.py OUT_DIR   (needs GITHUB_TOKEN; run daily by .github/workflows/snake.yml)
 """
 import json, os, sys, urllib.request
 from pathlib import Path
 
+import cat
+
 USER = "Ashil07"
-ROWS, STEP, SIZE, PAD, TOP = 13, 22, 18, 12, 62
+ROWS, STEP, SIZE, PAD, TOP = 13, 22, 18, 12, 86
 THEMES = {
     "dark": dict(empty="#161b22", text="#e6edf3", muted="#8b949e", fill=["#006d32", "#1a8a3c", "#26a641", "#39d353"]),
     "light": dict(empty="#ebedf0", text="#1f2328", muted="#59636e", fill=["#9be9a8", "#40c463", "#30a14e", "#216e39"]),
@@ -43,6 +46,13 @@ def weekly_counts(token):
     return [sum(d["contributionCount"] for d in w["contributionDays"]) for w in weeks]
 
 
+def ground_under(heights, x):
+    """The top of the highest column under the cat when she stands at x."""
+    first, last = int((x - 18 - PAD) // STEP), int((x + 20 - PAD) // STEP)
+    level = max(heights[max(first, 0):last + 1] or [heights[-1]])
+    return TOP + (ROWS - level) * STEP - (STEP - SIZE) / 2
+
+
 def text(value, x, y, scale, color):
     path = "".join(
         f"M{x + (i * 6 + cx) * scale:g} {y + cy * scale:g}h{scale - .6:g}v{scale - .6:g}h-{scale - .6:g}z"
@@ -58,18 +68,20 @@ def draw(weeks, theme):
     width = len(weeks) * STEP - (STEP - SIZE) + PAD * 2
     height = TOP + ROWS * STEP + PAD
     label = f"My GitHub contributions over the last 12 months as a running total: {total}"
+    heights, running = [], 0
+    for count in weeks:
+        running += count
+        heights.append(-(-running * ROWS // total) if total else 0)  # round up, so any activity shows
+    cat_css, cat_art = cat.on_graph(lambda x: ground_under(heights, x), PAD + 32, width - PAD - 32, height)
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="{label}"><style>'
-        "g{animation:p 5s ease-in-out infinite}@keyframes p{0%,30%,100%{opacity:1}12%{opacity:.45}}"
-        "@media(prefers-reduced-motion:reduce){g{animation:none}}</style>",
+        ".wave{animation:p 5s ease-in-out infinite}@keyframes p{0%,30%,100%{opacity:1}12%{opacity:.45}}"
+        + cat_css + "@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>",
         text(f"{total} CONTRIBUTIONS", PAD, 12, 4, theme["text"]),
-        text("LAST 12 MONTHS", width - PAD - (14 * 6 - 1) * 3, 15, 3, theme["muted"]),
+        text("LAST 12 MONTHS", PAD + (len(f"{total} CONTRIBUTIONS") * 6 + 4) * 4, 19, 3, theme["muted"]),
     ]
-    running = 0
-    for col, count in enumerate(weeks):
-        running += count
-        filled = -(-running * ROWS // total) if total else 0  # round up, so any activity shows
-        out.append(f'<g style="animation-delay:{col * .05:.2f}s">')
+    for col, filled in enumerate(heights):
+        out.append(f'<g class="wave" style="animation-delay:{col * .05:.2f}s">')
         for level in range(ROWS):
             shade = theme["empty"]
             if level < filled:
@@ -79,7 +91,7 @@ def draw(weeks, theme):
                 f'width="{SIZE}" height="{SIZE}" rx="3" fill="{shade}"/>'
             )
         out.append("</g>")
-    return "".join(out) + "</svg>"
+    return "".join(out) + cat_art + "</svg>"
 
 
 if __name__ == "__main__":
