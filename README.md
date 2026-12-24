@@ -1,100 +1,40 @@
-<!-- Matrix Animation -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/name-dark.svg">
+  <img src="assets/name-light.svg" width="100%" alt="Ashil, waving. Founder of AfterByte, freelance developer, CS student.">
+</picture>
 
-[![Matrix SVG](https://raw.githubusercontent.com/rodrigograca31/rodrigograca31/master/matrix.svg)]()
+Hey, I'm Ashil. I study computer science at NMAMIT and run **[AfterByte](https://afterbyte-studio.vercel.app)**, my own little studio in Mangaluru, where we build websites, apps and AI tools for businesses.
 
-<!-- Typing Intro -->
+I also have a hackathon habit. So far it's got me 2nd place at MindScape, 3rd in the Hackfest CTF, and not a lot of sleep.
 
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?size=28&duration=3000&color=00F7FF&center=true&vCenter=true&width=700&lines=Hi+I'm+Mohammed+Ashil;AI+%2B+Full+Stack+Developer;Building+Real+World+Products;RAG+%7C+LLMs+%7C+Agentic+AI" />
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/building-dark.svg">
+  <img src="assets/building-light.svg" width="100%" alt="Now building: AfterByte, ResumeForge, and maybe your next website">
+</picture>
 </p>
 
----
-
-## 🚀 About Me
-
-💡 I build AI-powered products that people actually use — combining full-stack development with intelligent systems
-
-* 🔭 Building AI-driven applications
-* 🧠 Exploring **RAG, Agentic AI, LLM systems**
-* 💻 Stack: React, Node.js, Flask, MongoDB
-* 🎯 Goal: Work on cutting-edge AI products
-
----
-
-## 🛠️ Tech Stack
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=react,nodejs,flask,mongodb,mysql,python,js,tailwind,git" />
+<p>
+  <a href="https://afterbyte-studio.vercel.app"><img src="assets/btn-afterbyte.svg" height="38" alt="AfterByte"></a>
+  <a href="https://ashil.vercel.app"><img src="assets/btn-portfolio.svg" height="38" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/mohammed-ashil-/"><img src="assets/btn-linkedin.svg" height="38" alt="LinkedIn"></a>
+  <a href="mailto:muhammedashil7@gmail.com"><img src="assets/btn-email.svg" height="38" alt="Email me"></a>
 </p>
 
----
-
-## 📊 GitHub Stats
+<br>
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Ashil07&show_icons=true&theme=tokyonight&hide_border=true" height="160"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Ashil07&layout=compact&theme=tokyonight&hide_border=true" height="160"/>
+  <img src="https://skillicons.dev/icons?i=ts,react,nextjs,tailwind,nodejs,python,fastapi,postgres,supabase,firebase,figma" alt="TypeScript, React, Next.js, Tailwind, Node.js, Python, FastAPI, PostgreSQL, Supabase, Firebase, Figma">
 </p>
 
----
+<br>
 
-## 🔥 GitHub Activity
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ashil07/ashil07/output/graph-dark.svg">
+  <img src="https://raw.githubusercontent.com/Ashil07/ashil07/output/graph-light.svg" width="100%" alt="My GitHub contributions over the last 12 months, as a running total">
+</picture>
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Ashil07&theme=tokyo-night&hide_border=true"/>
-
----
-
-## 🎨 GitHub Artwork
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Ashil07/Ashil07/main/gitartwork.svg" />
-</p>
-
----
-
-## 🐍 Contribution Snake
-
-<p align="center">
-  <img src="https://github.com/Ashil07/Ashil07/blob/output/github-contribution-grid-snake.svg" />
-</p>
-
----
-
-## 👀 Profile Views
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Ashil07&color=blueviolet&style=flat-square" />
-</p>
-
----
-
-## 🧠 Currently Exploring
-
-* 🔹 Retrieval-Augmented Generation (RAG)
-* 🔹 Agentic AI Systems
-* 🔹 AI + Mental Health & Fintech
-* 🔹 Scalable backend systems
-
----
-
-## 📫 Connect With Me
-
-<p align="center">
-
-<a href="[YOUR_LINKEDIN](https://www.linkedin.com/in/mohammed-ashil-/)">
-  <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/>
-</a>
-
-<a href="mailto:muhammedashil7@gmail.com">
-  <img src="https://img.shields.io/badge/Email-111827?style=for-the-badge&logo=gmail&logoColor=white"/>
-</a>
-
-</p>
-
----
-
-## ⚡ Fun Fact
-
-🚀 I focus on building **products with real impact**, not just projects
-
-<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ashil07/ashil07/output/github-contribution-grid-snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/Ashil07/ashil07/output/github-contribution-grid-snake.svg" width="100%" alt="A snake eating my GitHub contributions">
+</picture>
